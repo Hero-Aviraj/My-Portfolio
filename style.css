@@ -2,21 +2,33 @@
     margin: 0;
     padding: 0;
 }
+
+html {
+  scroll-behavior: smooth;
+}
 body{
-    background-color:  rgb(3, 3, 33);
+    background-color: rgb(33, 17, 54);
     color: white;
     font-family: "poppins",sans-serif;
+
 }
 
 nav{
+  position: fixed;
+   top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1000; 
   display: flex;
   justify-content: space-around;
-  height: 8vh;
+  height: 9vh;
   align-items: center;
   padding: 0 20px;
   flex-wrap: wrap;
   background-color: rgb(20, 31, 61);
   animation: slideDown 0.5s ease-out; 
+  
 }
 nav ul{
    display: flex;
@@ -30,6 +42,8 @@ nav ul li{
 nav ul li a{
   text-decoration: none;
   color: white;
+  position: relative; 
+  transition: color 0.3s ease;
 }
 .left{
  font-size: 1.8rem;
@@ -46,19 +60,248 @@ nav ul li a{
   }
 }
 
-.first{
+/* ── HAMBURGER (hidden on desktop) ── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+.hamburger span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: white;
+  transition: transform 0.3s, opacity 0.3s, background 0.3s;
+  
+}
+.right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.right ul {
+  display: flex;
+}
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+
+  nav {
+    height: auto;
+    justify-content: space-between;
+    padding: 14px 20px;
+    position: absolute;   /*✅ needed for absolute positioning */
+  }
+
+  .hamburger {
+    display: flex;
+    z-index: 1001;
+  }
+
+  .right {
+    display: flex;
+    align-items: center;
+    position: relative;  /* ✅ menu will position relative to this */
+  }
+
+  #nav-links {
+    position: absolute;
+    top: 100%;  /* ✅ starts right below the .right div (below hamburger) */
+    right: 0;   /* ✅ aligned to right edge */
+    width: 200px;  /* ✅ compact width */
+    max-height: 0;  /* ✅ hidden by height instead of position */
+    overflow: hidden;  /* ✅ hides content when collapsed */
+    background-color: rgba(54, 54, 83, 0.98);
+    backdrop-filter: blur(10px);
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 0 20px;
+    margin: 0;
+    transition: max-height 0.4s ease, padding 0.4s ease;  /* ✅ smooth height animation */
+    z-index: 999;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    border-radius: 0 0 8px 8px;  /* ✅ rounded bottom corners */
+  }
+  
+
+  #nav-links.open {
+    max-height: 190px;  /* ✅ ~5cm when open (adjust if needed) */
+    padding: 16px 20px;  /* ✅ adds padding when open */
+  }
+
+  #nav-links li {
+    margin: 10px 0;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  #nav-links.open li {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  #nav-links.open li:nth-child(1) { transition-delay: 0.1s; }
+  #nav-links.open li:nth-child(2) { transition-delay: 0.15s; }
+  #nav-links.open li:nth-child(3) { transition-delay: 0.2s; }
+  #nav-links.open li:nth-child(4) { transition-delay: 0.25s; }
+
+  #nav-links a {
+    font-size: 1rem;
+    display: block;
+    width: 100%;
+  }
+
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    
+  #nav-links a:hover {
+    padding-left: 10px;
+    color: #ff2d6b;
+  }
+}
+
+/* Underline hover effect */
+nav ul li a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #ff2d6b;
+  transition: width 0.3s ease;
+}
+
+nav ul li a:hover::after {
+  width: 100%;
+}
+
+nav ul li a:hover {
+  color: #ff2d6b;
+  
+}
+
+ /*Hamburger hover */
+.hamburger:hover {
+  transform: scale(1.1);
+}
+
+.hamburger:hover span {
+  background: #ff2d6b;
+} 
+.firstsection{
+  position: relative;
   display: flex;
   flex-direction: column;
-  margin: 80px 0;
+  justify-content: center;
   align-items: center;
   text-align: center;
+  height: 100vh; 
+  background-color: #83374d;
 }
+
 .first div{
   width: 30%;
 }
-.intro{
 
-font-size: 4rem;
+.intro-overlay::before {
+  content: "";
+  position: absolute;
+  background: rgba(0,0,0,0.5);
+}
+
+h4{
+  font-size: 1.8rem;
+  color: #ff1493; /* Pink color like "HELLO!" */
+}
+
+
+/*Base styles */
+.intro {
+  font-size: 3rem;
+  overflow: hidden;
+  border-right: 3px solid white;
+  white-space: nowrap;
+  display: inline-block;
+  animation: typing 1s steps(20) forwards,
+             removeCursor 0s 1s forwards; /* Removes cursor after 4s */
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 15ch;
+  }
+}
+
+@keyframes removeCursor {
+  to {
+    border-right: none;
+  }
+}
   
+.home-skills {
+  font-size: 1.2rem;
+  padding: 0 20px; /* Add padding for small screens */
+}
+
+
+/* Tablet and up */
+@media (min-width: 768px) {
+  .intro {
+    font-size: 4rem;
+  }
+  
+  .home-skills {
+    font-size: 1.5rem;
+  }
+}
+
+/* Desktop and up */
+@media (min-width: 1024px) {
+  .intro {
+    font-size: 6rem;
+
+  }
+  
+  .home-skills {
+    font-size: 1.5rem;
+  }
+
+  #element{
+    font-size: 2rem;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 480px) {
+  h4 {
+    font-size: 1.5rem;
+  }
+  
+  .intro {
+    font-size: 2.5rem;
+  }
+  
+  .home-skills {
+    font-size: 1.1rem;
+  }
+}
+.secondsection{
+  background-color: black;
+  display:flex;
+  justify-content: center;
+  height: 180vh;
 }
 
